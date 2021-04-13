@@ -33,7 +33,7 @@ To download the dataset please type
 
     wget http://svrbigdata.ii.uam.es/bioinformatica/QIIME2/qiime2tutorial.zip
 
-From outside of the EPS or even when using Eduroam you have to use VPN to be able to download the file.
+**From outside of the EPS or even when using Eduroam you have to use VPN to be able to download the file.**
 
 ---
 **Starting dataset**
