@@ -6,7 +6,7 @@ To carry out this analysis we are going to use QIIME2 environment ([https://qiim
 
 Data produced or handled by QIIME 2 is stored as QIIME 2 artifacts. A QIIME 2 artifact contains data and metadata. Metadata describe peculiarities of the data, such as type, format and how they were generated (source). An artifact in QIIME 2 normally presents the extension.qza.
 
-Since QIIME 2 works with artifacts rather than data files (e.g. FASTA files), these artifacts must be created by importing tools. This process can be performed at any time during the proccess of analysis, although it is usually done at the beginning of the pipeline.  In addition, QIIME 2 features tools for exporting data from an artifact. See the [import guide](https://docs.qiime2.org/2021.2/tutorials/importing/) in the QIIME 2 page for more details.
+Since QIIME 2 works with artifacts rather than data files (e.g. FASTA files), these artifacts must be created by importing tools. This process can be performed at any time during the proccess of analysis, although it is usually done at the beginning of the pipeline.  In addition, QIIME 2 features tools for exporting data from an artifact. See the [import guide](https://docs.qiime2.org/2022.2/tutorials/importing/) in the QIIME 2 page for more details.
 
 ## Visualizations
 
@@ -23,7 +23,7 @@ You can use https://view.qiime2.org to display QIIME 2 artifact and visualizatio
 
 Analyses in QIIME 2 are performed using what are called plugins. To perform the desired analyses it is necessary to install the appropriate plugins. For example, if you want to demultiplex raw readings, you must use the q2-demux plugin, or if you want to perform analysis of alpha and beta diversity you can use the q2-diversity plugin.
 
-It is advisable to visit the [plugin availability page](https://docs.qiime2.org/2021.2/plugins/available/) to look for existing plugins and the [future plugins](https://docs.qiime2.org/2021.2/plugins/future/) page to keep track of what is being developed.
+It is advisable to visit the [plugin availability page](https://docs.qiime2.org/2022.2/plugins/available/) to look for existing plugins and the [future plugins](https://docs.qiime2.org/2022.2/plugins/future/) page to keep track of what is being developed.
 
 # Information about the data to analyze in this practice
 
@@ -47,18 +47,18 @@ To download the dataset please type
 
 # Pipeline
 
-In the diagram below (https://docs.qiime2.org/2021.2/tutorials/overview/#let-s-get-oriented-flowcharts) you can find the basic pipeline
+In the diagram below (https://docs.qiime2.org/2022.2/tutorials/overview/#let-s-get-oriented-flowcharts) you can find the basic pipeline
 
-<a href="url"><img src="https://docs.qiime2.org/2021.2/_images/overview.png" align="center" height=471 width=797>
+<a href="url"><img src="https://docs.qiime2.org/2022.2/_images/overview.png" align="center" height=471 width=797>
 
 Reminder. Whenever we are going to use the tools of QIIME 2 we must activate its environment with the following command.
 
 
 
-    conda activate qiime2-2019.10
+    conda activate qiime2-2020.11
 
 
-2019.10: refers to the QIIME2 version we are going to use.
+2020.11: refers to the QIIME2 version we are going to use (November 2020).
 
 ## Importing samples
 
@@ -67,10 +67,11 @@ QIIME 2 allows you to import the samples one by one but it is more convenient to
     sample-id,absolute-filepath,direction
     # Lines starting with '#' are ignored and can be used to create
     # "comments" or even "comment out" entries
-    SRR6866880,$PWD/fastq/SRR6866880_1.fastq,forward
-    SRR6866881,$PWD/fastq/SRR6866881_1.fastq,forward
-    SRR6866880,$PWD/fastq/SRR6866880_2.fastq,reverse
-    SRR6866881,$PWD/fastq/SRR6866881_2.fastq,reverse
+    SRR7265256,$PWD/fastq/SRR7265256_1.fastq,forward
+    SRR7265340,$PWD/fastq/SRR7265340_1.fastq,forward
+    SRR7265251,$PWD/fastq/SRR7265251_1.fastq,forward
+    SRR7265247,$PWD/fastq/SRR7265247_1.fastq,forward
+
 
 To generate the first artifact with the reading sequences we execute the following command:
 
@@ -260,7 +261,7 @@ Depending on the amplicon we are using we need a database of sequences and their
 1. Unite database (https://unite.ut.ee):a database and sequence management environment centered on the eukaryotic nuclear ribosomal ITS region. This database is the preferred when analysing fungi.
 1. Silva database (https://www.arb-silva.de): provides a dataset of aligned small (16S/18S) and large subunit (23S/28S) ribosomal RNA sequences for all thre domains of life (Bacteria, Archaea and Eukarya). Current version is 138.1 but since 132 the tree of life in this database has been arranged to fit the new knowledge coming from genome comparisons, so certain taxons have changed. For example, Burkholderia formerly in beta-proteobacteria is found in gamma-proteobacteria. Thus, results have to be revised in order to arcertain those changes.
 
-Additional information on databases can be found in QIIME2 page https://docs.qiime2.org/2021.2/data-resources/ 
+Additional information on databases can be found in QIIME2 page https://docs.qiime2.org/2022.2/data-resources/ 
 
 Last SILVA version for QIIME2 is 132 and can be obtained in https://www.arb-silva.de/no_cache/download/archive/qiime/, but a new plugin (RESCRIPt)has been developed to get the last versions and generate the corresponding artifacts (https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494#heading--second-header).
 
@@ -459,7 +460,7 @@ If we want to check the pairwise differences among samples we can the command qi
                                             --method permanova \
                                             --p-pairwise
 
-In this case we are using as distance matrix the unweighted unifrac data and we are comparing samples by Plant column, using pairwise PERMANOVA analysis (https://en.wikipedia.org/wiki/Permutational_analysis_of_variance). Additional methods available are ANOSIM (https://en.wikipedia.org/wiki/Permutational_analysis_of_variance) and PERMDISP that is usually run wiht PERMANOVA to check whether the dissimilarities dounf in PERMANOVA were due to large within-group dispersions. Finally, there is a critical parameter to compute the p-value, --p-permutations, that is, the number of permutations. I have not included it in the command as by default is running 999 permutations, but we can increase that value to improve p-value determination. WHen describing the test in an article you must include the number of permutations, in a similar way you do when describing the bootstrap number for a phylogenetic tree.
+In this case we are using as distance matrix the unweighted unifrac data and we are comparing samples by Plant column, using pairwise PERMANOVA analysis (https://en.wikipedia.org/wiki/Permutational_analysis_of_variance). Additional methods available are ANOSIM (https://en.wikipedia.org/wiki/Permutational_analysis_of_variance) and PERMDISP that is usually run wiht PERMANOVA to check whether the dissimilarities found in PERMANOVA were due to large within-group dispersions. Finally, there is a critical parameter to compute the p-value, --p-permutations, that is, the number of permutations. I have not included it in the command as by default is running 999 permutations, but we can increase that value to improve p-value determination. WHen describing the test in an article you must include the number of permutations, in a similar way you do when describing the bootstrap number for a phylogenetic tree.
 ### What about noise?
 
 We can get no significant results in our dataset possibly due to those low abundant ASVs, let's try removing some of them ussing qiime feature-table filter-filter-deatures (see https://docs.qiime2.org/2021.2/tutorials/filtering/ for more information). We can remove all features with a total abundance (summed across all samples) of less than 10 as follows.
