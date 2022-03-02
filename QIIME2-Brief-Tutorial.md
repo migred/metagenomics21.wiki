@@ -64,7 +64,8 @@ Reminder. Whenever we are going to use the tools of QIIME 2 we must activate its
 
 QIIME 2 allows you to import the samples one by one but it is more convenient to import the sequences using a "Manifest" file that indicates the location of each file and the identifier of the corresponding sample. In our case we assume that the sequences are in the fastq directory and the Manifest file is "samplemanifest". 
 
-    `sample-id,absolute-filepath,direction`
+`sample-id,absolute-filepath,direction`
+
     `# Lines starting with '#' are ignored and can be used to create`
     `# "comments" or even "comment out" entries`
     `SRR7265256,$PWD/fastq/SRR7265256_1.fastq,forward`
