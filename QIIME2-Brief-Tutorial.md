@@ -27,13 +27,8 @@ It is advisable to visit the [plugin availability page](https://docs.qiime2.org/
 
 # Information about the data to analyze in this practice
 
-To demonstrate the potential of this pipeline I have downloaded the sequencing data from a study that  intend to evaluate host genotypes and soil type impacts on soybean rhizosphere microbiome assembly. To achieve this goal,  6 soybean cultivars were grown in two different soil types in the greenhouse. At flowering stage, rhizosphere samples were collected and DNA were extracted using MoBio soil DNA extraction kit. 16S rRNA gene amplicon sequencing were used to profile microbial community composition and structures
+To demonstrate the potential of this pipeline I have downloaded the sequencing data from a study that  intend to evaluate host genotypes and soil type impacts on soybean rhizosphere microbiome communities [PRJNA474716](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA474716/). To achieve this goal,  6 soybean cultivars were grown in two different soil types in the greenhouse. At flowering stage, rhizosphere samples were collected and DNA were extracted using MoBio soil DNA extraction kit. 16S rRNA gene amplicon sequencing were used to profile microbial community composition and structures
 
-To download the dataset please type 
-
-    wget http://svrbigdata.ii.uam.es/bioinformatica/QIIME2/qiime2tutorial.zip
-
-**From outside of the EPS or even when using Eduroam you have to use VPN to be able to download the file.**
 
 ---
 **Starting dataset**
