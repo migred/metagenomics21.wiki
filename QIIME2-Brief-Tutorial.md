@@ -258,7 +258,7 @@ Depending on the amplicon we are using we need a database of sequences and their
 
 Additional information on databases can be found in QIIME2 page https://docs.qiime2.org/2022.2/data-resources/ 
 
-Last SILVA version for QIIME2 is 132 and can be obtained in https://www.arb-silva.de/no_cache/download/archive/qiime/, but a new plugin (RESCRIPt)has been developed to get the last versions and generate the corresponding artifacts (https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494#heading--second-header).
+Last SILVA version for QIIME2 is 138.1 and can be obtained in https://docs.qiime2.org/2022.2/data-resources/. THe database is curated and ready to be used. However, there is a new plugin (RESCRIPt)has been developed to get the last versions and generate the corresponding artifacts (https://forum.qiime2.org/t/processing-filtering-and-evaluating-reference-sequence-data-with-rescript/15494#heading--second-header).
 
 ---
 
