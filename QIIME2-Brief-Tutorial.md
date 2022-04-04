@@ -201,16 +201,16 @@ For the ASVs table we have to introduce as argument the metadata file so QIIME2 
 
 ## Removal of singletons and low-frequency ASVs (optional)
 
-Based on the above visualisation, a threshold can be set to determine how frequent an ASV has to be (and optionally how many samples must have the ASV) to keep it from the results tables. One of the possible options would be to eliminate those ASVs that have a frequency below 0.1% of the mean depth. This threshold would exclude those ASVs that are due to Illumina sequencing errors (0.1% of reads). To calculate the threshold, find the mean frequency per sample, multiply that value by 0.001 and round the result. For instance, if the average frequency is 7206 reads and the cut-off would be 7. 
+Based on the above visualisation, a threshold can be set to determine how frequent an ASV has to be (and optionally how many samples must have the ASV) to keep it from the results tables. One of the possible options would be to eliminate those ASVs that have a frequency below 0.1% of the mean depth. This threshold would exclude those ASVs that are due to Illumina sequencing errors (0.1% of reads). To calculate the threshold, find the mean frequency per sample, multiply that value by 0.001 and round the result. In this case, the average frequency is 79397 sequences so the cut-off would be 79. 
 
 To filter the table we are using the command qiime feature-table filter-features:
 
     qiime feature-table filter-features --i-table table.qza \
-                                        --p-min-frequency 7 \
+                                        --p-min-frequency 79 \
                                         --p-min-samples 1 \
                                         --o-filtered-table table_filt.qza
 
-In --p-min-frequency we must introduce our threshold and in --p-min-samples we introduce the minimum number of samples that a feature must be                       observed in to be retained (if we shift the value to 2 we can remove singletons).
+In --p-min-frequency we must introduce our threshold and in --p-min-samples we introduce the minimum number of samples that a feature must be                       observed in to be retained.
 
 Since the nucleotide sequences of the ASVs are in another artefact (rep-seqs.qza) it is appropriate to exclude low frequency ASVs from the representative sequences file.
 
@@ -229,7 +229,7 @@ We can generate a new visualization file of the table running the following qiim
 To get an idea of the similarity/dissimilarity of the ASVs to each other, we aligned the representative sequences using the MAFFT algorithm for alignment and FastTree to build the phylogenetic tree. We have to use the command qiime phylogeny align-to-tree-mafft-fasttree 
 
     qiime phylogeny align-to-tree-mafft-fasttree \
-                    --i-sequences rep-seqs.qza \
+                    --i-sequences rep-seqs_filt.qza \
                     --o-alignment aligned-rep-seqs.qza \
                     --o-masked-alignment masked-aligned-rep-seqs.qza \
                     --o-tree unrooted-tree.qza \
@@ -237,7 +237,7 @@ To get an idea of the similarity/dissimilarity of the ASVs to each other, we ali
 
 Being:
 
-* --i-sequences rep-seqs.qza: file with the sequences of the ASVs.
+* --i-sequences rep-seqs_filt.qza: file with the sequences of the ASVs.
 * --o-alignment aligned-rep-seqs.qza: output file with the aligned sequences
 + --o-masked-alignment masked-aligned-rep-seqs.qza: In the 16S alignments, hypervariable regions can appear that lead to noise in the analysis. With this parameter we set the output file of the masked sequences.
 * --o-tree unrooted-tree.qza: output file with the calculated tree (without root)
@@ -348,7 +348,7 @@ We can now generate the final classifier, in which we associate the trimmed data
 
 With our classifier already generated, we proceed to do the taxonomic assignment of the representative sequences of each ASV. The information will be stored in the taxa directory in the classification.qza artefact file.
 
-    qiime feature-classifier classify-sklearn --i-reads rep-seqs.qza \
+    qiime feature-classifier classify-sklearn --i-reads rep-seqs_filt.qza \
                                               --i-classifier classifier.qza \
                                               --p-n-jobs 2 \
                                               --output-dir taxa
@@ -361,7 +361,7 @@ The assignment table can be exported to a tabular file (taxonomy.tsv) in which t
 
 However, what we are interested in is knowing the abundance of each ASV in each case and having a graph that represents it (it is important to indicate the metadata file so that each ASV can be grouped in the corresponding sample).
 
-    qiime taxa barplot --i-table table.qza \
+    qiime taxa barplot --i-table table_filt.qza \
                        --i-taxonomy taxa/classification.qza \
                        --m-metadata-file metadata \
                        --o-visualization taxa/taxa_barplot.qzv
@@ -386,7 +386,7 @@ We will be able to change at will:
 
 However, the graph shows the proportion of ASVs for all samples but we can group by the categories we have set in the Metadata file. For example we can group against the plant variable:
 
-    qiime feature-table group --i-table table.qza \
+    qiime feature-table group --i-table table_filt.qza \
                               --p-axis sample \
                               --p-mode sum \
                               --m-metadata-file metadata \
@@ -422,8 +422,8 @@ Anne Schöler. Biology and Fertility of Soils. July 2017, Volume 53, Issue 5, pp
 
 With the data obtained we can plot a curve (number of reads vs. number of ASVs) that will grow as the number of reads increases. We expect this growth to stop at a point where an increase in the number of reads will no longer provide information on biodiversity. To obtain these curves we will use the following command.
 
-    qiime diversity alpha-rarefaction --i-table table.qza \
-                                      --p-max-depth 146000 \
+    qiime diversity alpha-rarefaction --i-table table_filt.qza \
+                                      --p-max-depth 123000 \
                                       --p-steps 20 \
                                       --i-phylogeny rooted-tree.qza \
                                       --m-metadata-file metadata \
@@ -435,9 +435,9 @@ In the --p-max-depth parameter we have to indicate the maximum depth of reads to
 
 QIIME2 has the "diversity" plugin with which most of the currently used diversity indexes can be obtained (see https://forum.qiime2.org/t/alpha-and-beta-diversity-explanations-and-commands/2282). Let's run a command with the minimum argumentsto obtain alpha indexes such as Shannon and beta indexes such as Unifrac, Jaccard...
 
-    qiime diversity core-metrics-phylogenetic --i-table table.qza \
+    qiime diversity core-metrics-phylogenetic --i-table table_filt.qza \
                                               --i-phylogeny rooted-tree.qza \
-                                              --p-sampling-depth 30000 \
+                                              --p-sampling-depth 27000 \
                                               --m-metadata-file metadata \
                                               --p-n-jobs-or-threads 2 \
                                               --output-dir diversity
@@ -456,13 +456,14 @@ If we want to check the pairwise differences among samples we can the command qi
                                             --p-pairwise
 
 In this case we are using as distance matrix the unweighted unifrac data and we are comparing samples by Plant column, using pairwise PERMANOVA analysis (https://en.wikipedia.org/wiki/Permutational_analysis_of_variance). Additional methods available are ANOSIM (https://en.wikipedia.org/wiki/Permutational_analysis_of_variance) and PERMDISP that is usually run wiht PERMANOVA to check whether the dissimilarities found in PERMANOVA were due to large within-group dispersions. Finally, there is a critical parameter to compute the p-value, --p-permutations, that is, the number of permutations. I have not included it in the command as by default is running 999 permutations, but we can increase that value to improve p-value determination. WHen describing the test in an article you must include the number of permutations, in a similar way you do when describing the bootstrap number for a phylogenetic tree.
+
 ### What about noise?
 
-We can get no significant results in our dataset possibly due to those low abundant ASVs, let's try removing some of them ussing qiime feature-table filter-filter-deatures (see https://docs.qiime2.org/2021.2/tutorials/filtering/ for more information). We can remove all features with a total abundance (summed across all samples) of less than 10 as follows.
+Though, we have filtered to remove low abundance seqs, we might have lost biological information or or the threshold used may not have been appropriate or sufficient.  Instead of eliminating ASVs by abundance we could also eliminate them by their presence throughout all samples. Por ejemplo podríamos eliminar aquellas que no aparecieran en al menos un tercio de las muestras (~5). 
 
     qiime feature-table filter-features \
           --i-table table.qza \
-          --p-min-frequency 10 \
+          --p-min-samples 5 \
           --o-filtered-table feature-frequency-filtered-table.qza
 
 ---
