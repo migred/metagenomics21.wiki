@@ -429,7 +429,7 @@ With the data obtained we can plot a curve (number of reads vs. number of ASVs) 
                                       --m-metadata-file metadata \
                                       --o-visualization rarefaction_curves.qzv
 
-In the --p-max-depth parameter we have to indicate the maximum depth of reads to be evaluated. Therefore we have to enter the number of reads that the most abundant sample contains.  To do this check table.qzv. With --p-steps we indicate the number of samples the command has to do. In this case as we are evaluating aroun 140000 reads, the command will count the number of ASVs each 7000 reads. 
+In the --p-max-depth parameter we have to indicate the maximum depth of reads to be evaluated. Therefore we have to enter the number of reads that the most abundant sample contains.  To do this check table.qzv. With --p-steps we indicate the number of samples the command has to do. In this case as we are evaluating aroun 123000 sequences, the command will count the number of ASVs each 6000 sequences. 
 
 ### Core Diversity determination
 
@@ -452,7 +452,7 @@ If we want to check the pairwise differences among samples we can the command qi
                                             --m-metadata-file metadata \
                                             --m-metadata-column Plant \
                                             --o-visualization diversity/weighted_unifrac_plant_significance.qzv \
-                                            --method permanova \
+                                            --p-method permanova \
                                             --p-pairwise
 
 In this case we are using as distance matrix the unweighted unifrac data and we are comparing samples by Plant column, using pairwise PERMANOVA analysis (https://en.wikipedia.org/wiki/Permutational_analysis_of_variance). Additional methods available are ANOSIM (https://en.wikipedia.org/wiki/Permutational_analysis_of_variance) and PERMDISP that is usually run wiht PERMANOVA to check whether the dissimilarities found in PERMANOVA were due to large within-group dispersions. Finally, there is a critical parameter to compute the p-value, --p-permutations, that is, the number of permutations. I have not included it in the command as by default is running 999 permutations, but we can increase that value to improve p-value determination. WHen describing the test in an article you must include the number of permutations, in a similar way you do when describing the bootstrap number for a phylogenetic tree.
