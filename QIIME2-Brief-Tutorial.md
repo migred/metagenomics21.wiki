@@ -145,7 +145,7 @@ We can visualise the results by running the following commands:
       --i-data rep-seqs.qza \
       --o-visualization rep-seqs.qzv
 
-But instead of using this commands I prefer to run DADA2 in  R from the very beginning so we are going to follow the protocol you can find in this file [dada.rmd](https://github.com/migred/ITC2021/blob/main/qiime2/dada.rmd)
+But instead of using this commands I prefer to run DADA2 in  R from the very beginning so we are going to follow the protocol you can find in this file [dada.rmd](https://github.com/migred/metagenomics21/blob/main/qiime2/dada.rmd)
 
 ## Importing data from DADA output into QIIME2
 
