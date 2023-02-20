@@ -201,12 +201,12 @@ For the ASVs table we have to introduce as argument the metadata file so QIIME2 
 
 ## Removal of singletons and low-frequency ASVs (optional)
 
-Based on the above visualisation, a threshold can be set to determine how frequent an ASV has to be (and optionally how many samples must have the ASV) to keep it from the results tables. One of the possible options would be to eliminate those ASVs that have a frequency below 0.1% of the mean depth. This threshold would exclude those ASVs that are due to Illumina sequencing errors (0.1% of reads). To calculate the threshold, find the mean frequency per sample, multiply that value by 0.001 and round the result. In this case, the average frequency is 79397 sequences so the cut-off would be 79. 
+Based on the above visualisation, a threshold can be set to determine how frequent an ASV has to be (and optionally how many samples must have the ASV) to keep it from the results tables. One of the possible options would be to eliminate those ASVs that have a frequency below 0.1% of the mean depth. This threshold would exclude those ASVs that are due to Illumina sequencing errors (0.1% of reads). To calculate the threshold, find the mean frequency per sample, multiply that value by 0.001 and round the result. In this case, the average frequency is 75665 sequences so the cut-off would be 75. 
 
 To filter the table we are using the command qiime feature-table filter-features:
 
     qiime feature-table filter-features --i-table table.qza \
-                                        --p-min-frequency 79 \
+                                        --p-min-frequency 75 \
                                         --p-min-samples 1 \
                                         --o-filtered-table table_filt.qza
 
