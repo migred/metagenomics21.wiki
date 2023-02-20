@@ -423,7 +423,7 @@ Anne Schöler. Biology and Fertility of Soils. July 2017, Volume 53, Issue 5, pp
 With the data obtained we can plot a curve (number of reads vs. number of ASVs) that will grow as the number of reads increases. We expect this growth to stop at a point where an increase in the number of reads will no longer provide information on biodiversity. To obtain these curves we will use the following command.
 
     qiime diversity alpha-rarefaction --i-table table_filt.qza \
-                                      --p-max-depth 123000 \
+                                      --p-max-depth 122000 \
                                       --p-steps 20 \
                                       --i-phylogeny rooted-tree.qza \
                                       --m-metadata-file metadata \
@@ -437,7 +437,7 @@ QIIME2 has the "diversity" plugin with which most of the currently used diversit
 
     qiime diversity core-metrics-phylogenetic --i-table table_filt.qza \
                                               --i-phylogeny rooted-tree.qza \
-                                              --p-sampling-depth 27000 \
+                                              --p-sampling-depth 25000 \
                                               --m-metadata-file metadata \
                                               --p-n-jobs-or-threads 2 \
                                               --output-dir diversity
