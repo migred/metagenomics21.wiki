@@ -444,9 +444,15 @@ QIIME2 has the "diversity" plugin with which most of the currently used diversit
 
 In this case as we want to compare all the samples in the same conditions as we cannot use the reads amount in the larger sample as sampling depth value, we must use the smaller sample as reference.
 
-As output we will get the diversity directory wher we can find different distances tables and their corresponding representations on PCoA (Principal Coordinate Analysis) plots.
+As output we will get the diversity directory where we can find different distances tables and their corresponding representations on PCoA (Principal Coordinate Analysis) plots.
 
-If we want to check the pairwise differences among samples we can the command qiime diversity beta-group-significance visualizer as follows,
+The Kruskal-Wallis test (by William Kruskal and W. Allen Wallis) is a non-parametric method that can be used to determine whether two samples have the same diversity according to their Shannon index. Intuitively, it is identical to ANOVA but in this case the data are replaced by categories. It is not the only test to check whether two populations are different. QIIME2 has other pairwise comparisons that are explained in [https://docs.qiime2.org/2022.11/tutorials/longitudinal/](https://docs.qiime2.org/2022.11/tutorials/longitudinal/).
+
+    qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_vector.qza \
+                                         --m-metadata-file metadata \
+                                         --o-visualization diversity/shannon_compare_groups.qzv
+
+However, this test only indicates whether there are differences between samples in terms of their richness of diversity and does not take into account their composition (beta diversity). If we want to check the pairwise differences among samples we can the command qiime diversity beta-group-significance visualizer as follows,
 
     qiime diversity beta-group-significance --i-distance-matrix diversity/weighted_unifrac_distance_matrix.qza \
                                             --m-metadata-file metadata \
