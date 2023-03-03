@@ -222,7 +222,7 @@ We can generate a new visualization file of the table running the following qiim
 
     qiime feature-table summarize \
           --i-table table_filt.qza \
-          --o-visualization table_filt_summary.qzv
+          --o-visualization table_filt.qzv
 
 ## Phylogenetic distances determination using MAFFT and FastTree
 
