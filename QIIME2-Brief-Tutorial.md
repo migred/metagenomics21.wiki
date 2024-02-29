@@ -331,7 +331,7 @@ The database consists of complete marker sequences, in this case the 16S sequenc
           --i-sequences 85_otus.qza \
           --p-f-primer CCTACGGGNGGCWGCAG \
           --p-r-primer GACTACHVGGGTATCTAATCC \
-          --p-min-length 100 \
+          --p-min-length 250 \
           --p-max-length 490 \
           --o-reads ref-seqs.qza
 
