@@ -499,27 +499,41 @@ qiime feature-table filter-samples \
   --p-where '[Source] IN ("Agr")' \
   --o-filtered-table tableagr.qza
 ```
+#### Step 2: Collapsing ASVs at taxononmic level
 
-#### Step 2: Apply Differential Abundance Testing
-
-Next, we will apply ANCOM-BC2 to identify which ASVs are differentially abundant across these sample types. We need to specify a reference level here, as this establishes the baseline that each group is compared against. Since the focus of this study are the original soils, the Fresh group(within the Plant column), we will select that as our reference level. This will allow us to determine which ASVs are over- or under-represented in the other sample groups relative to the Fresh samples, as it defines the "global intercept" against which everything else is measured.
+Often, it is useful to perform differential abundance testing at a specific taxonomic rank rather than at the individual feature level. To accomplish this, we can "collapse" the features within our FeatureTable[Frequency] to the desired taxonomic level. For this tutorial, we will collapse our feature table at the family level, which corresponds to level 5 in the Greengenes taxonomy.
 
 ```
-qiime composition ancombc2 \
+qiime taxa collapse \
   --i-table tableagr.qza \
-  --m-metadata-file metadata \
-  --p-fixed-effects-formula Plant \
-  --p-reference-levels 'Plant::Fresh' \
-  --o-ancombc2-output ancombc2-results-agr.qza
-```
-
-#### Step 3 Visualization
-
-Finally, we’ll visualize the results. Taxonomic annotations can optionally be provided here: this helps make ASVs ids more interpretable.
-
-```
-qiime composition ancombc2-visualizer \
-  --i-data ancombc2-results-agr.qza \
   --i-taxonomy taxa/classification.qza \
-  --o-visualization ancombc2-barplot-agr.qzv
+  --p-level 5 \
+  --o-collapsed-table tableagr-l5.qza
+
+```
+
+#### Step 3: Apply Differential Abundance Testing
+
+Next, we will apply ANCOM-BC to identify which ASVs are differentially abundant across these sample types. We need to specify a reference level here, as this establishes the baseline that each group is compared against. Since the focus of this study are the original soils, the Fresh group(within the Plant column), we will select that as our reference level. This will allow us to determine which ASVs are over- or under-represented in the other sample groups relative to the Fresh samples, as it defines the "global intercept" against which everything else is measured.
+
+```
+qiime composition ancombc \
+  --i-table tableagr-l5.qza \
+  --m-metadata-file metadata \
+  --p-formula Plant \
+  --p-reference-levels 'Plant::Fresh' \
+  --o-differentials ancombc-results-agr.qza
+
+```
+
+#### Step 4 Visualization
+
+Finally, we’ll visualize the results. 
+
+```
+qiime composition da-barplot \
+  --i-data ancombc-results-agr.qza \
+  --p-significance-threshold 0.001 \
+  --p-level-delimiter ';' \
+  --o-visualization ancombc-results-agr.qzv
 ```
