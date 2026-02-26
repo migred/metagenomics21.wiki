@@ -478,5 +478,48 @@ Try to repeat the diversity analyses including taxonomy plots and rarefaction cu
 
 ---
 
+### Differential Enrichment
 
+ANCOM-BC2 is a compositionally-aware linear regression model designed to identify differentially abundant features across sample groups while correcting for bias. You can access this tool using the ancombc2 action within the composition plugin.
 
+A Word of Caution: Differential Abundance Testing is Tricky! ☠️
+Accurately pinpointing specific features that vary in abundance across microbiome sample types is a complex challenge and an active area of research—especially if you don’t have an a priori hypothesis. If a q-value suggests you’ve found a differentially abundant feature, treat this as a new hypothesis rather than a definitive conclusion; confirming it will require testing on fresh samples.
+
+Beyond the tools currently available in the composition plugin, the field of differential abundance testing is constantly evolving with new methodologies. It is highly recommended to review the latest literature to see if newer methods might better suit your dataset. When in doubt, consulting a statistician is always a good idea.
+
+We will break this analysis down into a few steps.
+
+#### Step 1: Filter Samples from the Feature Table
+To begin, we will filter our feature table so that it only includes samples from Agricultural Soils.
+
+```
+qiime feature-table filter-samples \
+  --i-table table_filt.qza \
+  --m-metadata-file metadata \
+  --p-where '[Source] IN ("Agr")' \
+  --o-filtered-table tableagr.qza
+```
+
+#### Step 2: Apply Differential Abundance Testing
+
+Next, we will apply ANCOM-BC2 to identify which ASVs are differentially abundant across these sample types. We need to specify a reference level here, as this establishes the baseline that each group is compared against. Since the focus of this study are the original soils, the Fresh group(within the Plant column), we will select that as our reference level. This will allow us to determine which ASVs are over- or under-represented in the other sample groups relative to the Fresh samples, as it defines the "global intercept" against which everything else is measured.
+
+```
+qiime composition ancombc2 \
+  --i-table tableagr.qza \
+  --m-metadata-file metadata \
+  --p-fixed-effects-formula Plant \
+  --p-reference-levels 'Plant::Fresh' \
+  --o-ancombc2-output ancombc2-results-agr.qza
+```
+
+#### Step 3 Visualization
+
+Finally, we’ll visualize the results. Taxonomic annotations can optionally be provided here: this helps make ASVs ids more interpretable.
+
+```
+qiime composition ancombc2-visualizer \
+  --i-data ancombc2-results-agr.qza \
+  --i-taxonomy taxa/classification.qza \
+  --o-visualization ancombc2-barplot-agr.qzv
+```
