@@ -537,3 +537,10 @@ qiime composition da-barplot \
   --p-level-delimiter ';' \
   --o-visualization ancombc-results-agr.qzv
 ```
+
+::: 
+
+A Note on ANCOM-BC vs. ANCOM-BC2
+In this protocol, we will use ANCOM-BC, as it is the differential abundance tool available in the qiime2-amplicon-2024.10 distribution we are currently using. However, it is important to note that more recent versions of QIIME 2 have transitioned to ANCOM-BC2. This updated version introduces several key advantages over its predecessor, including better handling of structural zeros (taxa that are legitimately absent in a specific group), a more robust statistical framework for strictly controlling the False Discovery Rate (FDR) in multi-group comparisons, and improved overall bias correction. Although our current analysis relies on ANCOM-BC due to version compatibility, it is highly recommended to keep these improvements in mind and consider utilizing ANCOM-BC2 when you update your QIIME 2 environment in the future.
+
+:::
